@@ -34,18 +34,39 @@ Or keep it anywhere and add its parent folder to `JOS_PLUGIN_PATH`.
 
 JOS's console shows `jos_panda_nodeTweaks: D+click delete, Shift+drag cut, Z+drag kissing (A/Shift: next input) on` when it has loaded.
 
-**Update:** `git pull` in the folder, then restart JOS, or run `menu.py` again from the
-Script Editor (it replaces the running copy):
+**Update:** `git pull` in the folder, then restart JOS, or in the Script Editor:
 
 ```python
-exec(open("<plugin folder>/jos_panda_nodeTweaks/menu.py").read())
+import panda_nodetweaks
+panda_nodetweaks.reload()      # re-imports the code from disk and restarts the tweaks
+panda_nodetweaks.uninstall()   # turns them off until the next start
 ```
 
 **Uninstall:** delete the folder and restart JOS.
 
+## Layout
+
+Like JOS's bundled plugins, `menu.py` only starts the code, which is a package beside it
+(JOS puts the plugin folder on `sys.path`). There is no `init.py`: the tweaks need the app's
+node editor, so there is nothing to do headless (`jos-python`, renders).
+
+```
+jos_panda_nodeTweaks/            the plugin folder
+  menu.py                        app start-up: import panda_nodetweaks; install()
+  panda_nodetweaks/
+    __init__.py                  install(), uninstall(), reload()
+    tweaks.py                    the event filter: hands node editor events to the tools
+    delete.py                    D + click
+    cut.py                       Shift + drag
+    kiss.py                      Z + drag
+    editor.py                    reading the node editor's scene (node boxes, wires)
+    sockets.py                   where each node's inputs and output are
+    node_inputs.json             every node type's inputs
+```
+
 ## Settings
 
-Near the top of the kissing section of `menu.py`:
+In `panda_nodetweaks/kiss.py`:
 
 - `KISS_RADIUS_PX` (80): how close, in screen pixels at any zoom, an output and an input have to be.
 - `KissOverlay.COLOUR`: the preview's colour.
