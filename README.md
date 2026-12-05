@@ -13,28 +13,57 @@ Node editor tweaks for JOS Compositor (Jungle of Sharks), as a plugin (Python + 
 ## Install
 
 The repository folder is the plugin. Put it in JOS's user plugin folder, keeping the
-folder name `jos_panda_nodeTweaks`, and restart JOS:
+folder name `jos_panda_nodeTweaks`, and restart JOS. The user plugin folder is `plugins`
+inside JOS's application data folder; create it if it isn't there.
+
+### Linux
+
+The plugin folder is `~/.local/share/Jungle of Sharks/JOS Compositor/plugins`.
 
 ```sh
-# Linux
+mkdir -p ~/.local/share/"Jungle of Sharks/JOS Compositor/plugins"
 cd ~/.local/share/"Jungle of Sharks/JOS Compositor/plugins"
 git clone <repository URL> jos_panda_nodeTweaks
 ```
 
-The user plugin folder is `plugins` inside JOS's application data folder. On Linux that is
-`~/.local/share/Jungle of Sharks/JOS Compositor/plugins` (create it if it isn't there).
-To see it on any system, run this in JOS's Script Editor:
+### Windows
+
+The plugin folder is `%APPDATA%\Jungle of Sharks\JOS Compositor\plugins`
+(`C:\Users\<you>\AppData\Roaming\...`; AppData is a hidden folder: paste the path
+into Explorer's address bar).
+
+With Git (PowerShell):
+
+```powershell
+$plugins = "$env:APPDATA\Jungle of Sharks\JOS Compositor\plugins"
+New-Item -ItemType Directory -Force $plugins | Out-Null
+cd $plugins
+git clone <repository URL> jos_panda_nodeTweaks
+```
+
+Without Git: on the repository page choose **Code > Download ZIP**, extract it into the
+plugin folder and rename the extracted folder from `jos_panda_nodeTweaks-main` to
+`jos_panda_nodeTweaks`. The result should be
+`...\plugins\jos_panda_nodeTweaks\menu.py`, not a folder nested one level deeper.
+
+### Checking the folder, and other places
+
+To see the plugin folder JOS uses on any system, run this in its Script Editor:
 
 ```python
 from PySide6 import QtCore
 print(QtCore.QStandardPaths.writableLocation(QtCore.QStandardPaths.AppDataLocation) + "/plugins")
 ```
 
-Or keep it anywhere and add its parent folder to `JOS_PLUGIN_PATH`.
+Or keep the plugin anywhere and add its parent folder to the `JOS_PLUGIN_PATH`
+environment variable (folders separated by `:` on Linux, `;` on Windows). On Windows, for
+the current user: `setx JOS_PLUGIN_PATH "D:\jos_plugins"`, then start JOS again from a new
+session.
 
 JOS's console shows `jos_panda_nodeTweaks: D+click delete, Shift+drag cut, Z+drag kissing (A/Shift: next input) on` when it has loaded.
 
-**Update:** `git pull` in the folder, then restart JOS, or in the Script Editor:
+**Update:** `git pull` in the folder (or download the ZIP again and replace the folder), then
+restart JOS, or in the Script Editor:
 
 ```python
 import panda_nodetweaks
@@ -42,7 +71,7 @@ panda_nodetweaks.reload()      # re-imports the code from disk and restarts the 
 panda_nodetweaks.uninstall()   # turns them off until the next start
 ```
 
-**Uninstall:** delete the folder and restart JOS.
+**Uninstall:** delete the `jos_panda_nodeTweaks` folder and restart JOS.
 
 ## Layout
 
