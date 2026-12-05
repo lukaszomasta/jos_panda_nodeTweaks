@@ -1,0 +1,70 @@
+# jos_panda_nodeTweaks
+
+Node editor tweaks for JOS Compositor (Jungle of Sharks), as a plugin (Python + PySide6, no build step).
+
+| Shortcut | What it does |
+|---|---|
+| **D + left click** on a node | Deletes it, as JOS's own Delete does (wires healed, one undo step). D tapped alone still toggles Disable, on release. |
+| **Shift + left drag** from empty space or a wire | Cuts every wire the red stroke crosses (one undo step). Shift+click on a node still adds it to the selection. |
+| **Z held while dragging a node** | Kissing. A glowing pip shows an input (the dragged node's own while no node is near). Bring the dragged node's output near another node's inputs, or its inputs near another node's output, and a line, the pip and an outline show where it will connect. |
+| **A or Shift** (during a Z drag) | Steps to the next free input (Merge: B, A, mask, A2...). |
+| **Let go of Z** | Connects there and then (one undo step); letting go of the mouse with Z still held does too. A connected input is never replaced. |
+
+## Install
+
+The repository folder is the plugin. Put it in JOS's user plugin folder, keeping the
+folder name `jos_panda_nodeTweaks`, and restart JOS:
+
+```sh
+# Linux
+cd ~/.local/share/"Jungle of Sharks/JOS Compositor/plugins"
+git clone <repository URL> jos_panda_nodeTweaks
+```
+
+The user plugin folder is `plugins` inside JOS's application data folder. On Linux that is
+`~/.local/share/Jungle of Sharks/JOS Compositor/plugins` (create it if it isn't there).
+To see it on any system, run this in JOS's Script Editor:
+
+```python
+from PySide6 import QtCore
+print(QtCore.QStandardPaths.writableLocation(QtCore.QStandardPaths.AppDataLocation) + "/plugins")
+```
+
+Or keep it anywhere and add its parent folder to `JOS_PLUGIN_PATH`.
+
+JOS's console shows `jos_panda_nodeTweaks: D+click delete, Shift+drag cut, Z+drag kissing (A/Shift: next input) on` when it has loaded.
+
+**Update:** `git pull` in the folder, then restart JOS, or run `menu.py` again from the
+Script Editor (it replaces the running copy):
+
+```python
+exec(open("<plugin folder>/jos_panda_nodeTweaks/menu.py").read())
+```
+
+**Uninstall:** delete the folder and restart JOS.
+
+## Settings
+
+Near the top of the kissing section of `menu.py`:
+
+- `KISS_RADIUS_PX` (80): how close, in screen pixels at any zoom, an output and an input have to be.
+- `KissOverlay.COLOUR`: the preview's colour.
+
+## How it works, and its limits
+
+JOS has no Python API for node editor input, so the plugin installs one Qt event filter
+on the application and watches the node editor (`jos::ui::NodeGraphView`). It reads the
+editor's scene for node boxes and wires and makes every change through the `jos` API, so
+everything is undoable as usual. It never keeps a scene item between events: JOS rebuilds
+them when the graph changes.
+
+- **Pip positions are worked out, not read from JOS.** The input list per node type is in
+  `node_inputs.json` (from `jos-mcp list_node_types`); a type it doesn't know, such as an
+  OpenFX plugin, counts as having one input. JOS reorders a node's inputs once some are
+  connected and moves connected secondary inputs (Merge A) to the node's side; that isn't
+  modelled, so a pip can sit a slot off. Its label always names the right input.
+- **Dropping a node on a wire** is JOS's own Insert; a kiss then stands back.
+- Dragging several selected nodes together doesn't kiss.
+- Shift+drag from empty space cuts instead of extending a rubber-band selection.
+- Written against the JOS Compositor build of December 2026. Since it reads the node
+  editor's internals, a JOS update can break it; the code prints what went wrong to the console.
