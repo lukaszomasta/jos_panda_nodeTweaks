@@ -2,6 +2,11 @@
 
 Node editor tweaks for JOS Compositor (Jungle of Sharks), as a plugin (Python + PySide6, no build step).
 
+[![Z+drag kissing, Shift+drag cut and D+click delete in the node editor](examples/jos_ins.gif)](examples/jos_ins.webm)
+
+*Z + drag to kiss (Shift steps through the inputs, letting go of Z connects), Shift + drag
+to cut, D + click to delete. [Video (WebM)](examples/jos_ins.webm).*
+
 | Shortcut | What it does |
 |---|---|
 | **D + left click** on a node | Deletes it, as JOS's own Delete does (wires healed, one undo step). D tapped alone still toggles Disable, on release. |
@@ -91,6 +96,7 @@ jos_panda_nodeTweaks/            the plugin folder
     editor.py                    reading the node editor's scene (node boxes, wires)
     sockets.py                   where each node's inputs and output are
     node_inputs.json             every node type's inputs
+examples/                        the demo video (WebM) and its GIF, for this README
 ```
 
 ## Settings
