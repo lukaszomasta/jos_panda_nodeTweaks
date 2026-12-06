@@ -28,7 +28,7 @@ The plugin folder is `~/.local/share/Jungle of Sharks/JOS Compositor/plugins`.
 ```sh
 mkdir -p ~/.local/share/"Jungle of Sharks/JOS Compositor/plugins"
 cd ~/.local/share/"Jungle of Sharks/JOS Compositor/plugins"
-git clone <repository URL> jos_panda_nodeTweaks
+git clone https://github.com/lukaszomasta/jos_panda_nodeTweaks.git jos_panda_nodeTweaks
 ```
 
 ### Windows
@@ -43,7 +43,7 @@ With Git (PowerShell):
 $plugins = "$env:APPDATA\Jungle of Sharks\JOS Compositor\plugins"
 New-Item -ItemType Directory -Force $plugins | Out-Null
 cd $plugins
-git clone <repository URL> jos_panda_nodeTweaks
+git clone https://github.com/lukaszomasta/jos_panda_nodeTweaks.git jos_panda_nodeTweaks
 ```
 
 Without Git: on the repository page choose **Code > Download ZIP**, extract it into the
@@ -124,3 +124,8 @@ them when the graph changes.
 - Shift+drag from empty space cuts instead of extending a rubber-band selection.
 - Written against the JOS Compositor build of December 2026. Since it reads the node
   editor's internals, a JOS update can break it; the code prints what went wrong to the console.
+
+## License
+
+[MIT](LICENSE). JOS Compositor itself is Jungle of Sharks' software under its own license;
+this plugin is not affiliated with or endorsed by Jungle of Sharks.
